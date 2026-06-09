@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist Fin d'Installation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2e6da4 100%);
+      color: white;
+      padding: 28px 32px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .info-section {
+      background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .info-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-field input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .info-field input:focus {
+      outline: none;
+      border-color: #2e6da4;
+    }
+
+    .content {
+      padding: 24px 32px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .section-header:hover { filter: brightness(0.96); }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.3px;
+    }
+
+    .section-badge {
+      margin-left: auto;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .section-arrow {
+      color: white;
+      font-size: 11px;
+      transition: transform 0.2s;
+    }
+
+    .section-arrow.collapsed { transform: rotate(-90deg); }
+
+    .section-body.collapsed { display: none; }
+
+    .sec-oubli     .section-header { background: #374151; }
+    .sec-leds      .section-header { background: #7c3aed; }
+    .sec-aru       .section-header { background: #b91c1c; }
+    .sec-snappers  .section-header { background: #0369a1; }
+    .sec-stabbers  .section-header { background: #0891b2; }
+    .sec-sas       .section-header { background: #0f766e; }
+    .sec-asc       .section-header { background: #15803d; }
+    .sec-nav       .section-header { background: #b45309; }
+    .sec-alk       .section-header { background: #7e22ce; }
+    .sec-elec      .section-header { background: #1d4ed8; }
+    .sec-str       .section-header { background: #9f1239; }
+    .sec-ext       .section-header { background: #374151; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s;
+    }
+
+    .check-item:last-child { border-bottom: none; }
+    .check-item:hover { background: #f8fafc; }
+    .check-item.checked { background: #f0fdf4; }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      accent-color: #15803d;
+      cursor: pointer;
+    }
+
+    .item-content { flex: 1; }
+
+    .item-label {
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .item-note {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .item-remark { margin-top: 6px; }
+
+    .item-remark input[type="text"] {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #334155;
+      background: white;
+    }
+
+    .item-remark input[type="text"]:focus {
+      outline: none;
+      border-color: #2e6da4;
+    }
+
+    .item-status {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .status-btn {
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1.5px solid;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: white;
+    }
+
+    .status-btn.ok { color: #15803d; border-color: #86efac; }
+    .status-btn.ok:hover, .status-btn.ok.active { background: #dcfce7; border-color: #15803d; }
+
+    .status-btn.nok { color: #b91c1c; border-color: #fca5a5; }
+    .status-btn.nok:hover, .status-btn.nok.active { background: #fee2e2; border-color: #b91c1c; }
+
+    .status-btn.na { color: #64748b; border-color: #cbd5e1; }
+    .status-btn.na:hover, .status-btn.na.active { background: #f1f5f9; border-color: #64748b; }
+
+    .photo-btn {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      padding: 0;
+    }
+    .photo-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .photo-btn svg { width: 15px; height: 15px; stroke: #64748b; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .photo-btn.has-photos { border-color: #2e6da4; background: #eff6ff; }
+    .photo-btn.has-photos svg { stroke: #2e6da4; }
+
+    .photo-count-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: #2e6da4;
+      color: white;
+      border-radius: 8px;
+      padding: 1px 5px;
+      margin-left: 3px;
+      display: none;
+    }
+    .photo-btn.has-photos .photo-count-badge { display: inline; }
+
+    /* ── ANNEXE PHOTOS ── */
+    .annexe-section {
+      padding: 0 32px 32px;
+      border-top: 2px solid #e2e8f0;
+      margin-top: 8px;
+    }
+    .annexe-section.hidden { display: none; }
+    .annexe-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a5f;
+      padding: 20px 0 16px;
+      letter-spacing: 0.3px;
+    }
+    .annexe-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 24px;
+    }
+    .annexe-page:last-child { page-break-after: avoid; break-after: avoid; margin-bottom: 0; }
+    .annexe-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+    .annexe-card-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .annexe-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: #f1f5f9;
+      display: block;
+    }
+    .annexe-card-del {
+      display: flex;
+      justify-content: flex-end;
+      padding: 4px 6px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    .annexe-card-del button {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .annexe-card-del button:hover { text-decoration: underline; }
+
+    @media print {
+      .annexe-section { padding: 0; border-top: none; }
+      .annexe-card-del { display: none; }
+    }
+
+    .measure-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .measure-field label { font-size: 11px; color: #64748b; white-space: nowrap; }
+
+    .measure-field input {
+      width: 80px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+
+    .measure-field span { font-size: 11px; color: #94a3b8; }
+
+    .progress-bar-wrap {
+      padding: 16px 32px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #15803d, #22c55e);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .signature-section {
+      padding: 24px 32px;
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .sig-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+      max-width: 340px;
+    }
+
+    .sig-box label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .sig-box .sig-area {
+      height: 60px;
+      background: #f8fafc;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .footer {
+      background: #1e3a5f;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 12px;
+      font-size: 11px;
+    }
+
+    .actions {
+      padding: 16px 32px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn {
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-reset { background: #f1f5f9; color: #475569; }
+    .btn-reset:hover { background: #e2e8f0; }
+
+    .btn-print { background: linear-gradient(135deg, #1e3a5f, #2e6da4); color: white; }
+    .btn-print:hover { opacity: 0.9; }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+      .actions { display: none; }
+      .status-btn { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .section-header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .section-body.collapsed { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>✅ Checklist Fin d'Installation</h1>
+    <p>Vérification des points critiques avant mise en service — à compléter par le technicien installateur</p>
+    <p style="margin-top:10px; background:rgba(255,255,255,0.15); border-radius:5px; padding:8px 12px; font-size:13px; font-weight:600;">⚠️ Si présence de NOK, envoyer des photos sur le canal WhatsApp du chantier</p>
+  </div>
+
+  <!-- INFOS GÉNÉRALES -->
+  <div class="info-section">
+    <div class="info-field">
+      <label>Date d'intervention</label>
+      <input type="date" id="date-interv">
+    </div>
+    <div class="info-field">
+      <label>Numéro / ID Machine</label>
+      <input type="text" placeholder="Ex : DRPX-042">
+    </div>
+    <div class="info-field">
+      <label>Site / Emplacement</label>
+      <input type="text" placeholder="Ex : Centre Commercial Riviera">
+    </div>
+    <div class="info-field">
+      <label>Nom de l'intervenant</label>
+      <input type="text" placeholder="Nom">
+    </div>
+    <div class="info-field">
+      <label>Prénom de l'intervenant</label>
+      <input type="text" placeholder="Prénom">
+    </div>
+  </div>
+
+  <!-- BARRE DE PROGRESSION -->
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progression</span>
+      <span id="progress-text">0 / 0 points validés</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="content" id="checklist">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 1 : RIEN N'A ÉTÉ OUBLIÉ ? -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-oubli">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🗂️ Rien n'a été oublié ?</span>
+        <span class="section-badge" id="badge-0">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">La boîte à clés a bien été posée et les clés machine sont à l'intérieur</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les scanettes sont correctement configurées, prêtes à l'emploi, et ont bien été déposées sur l'armoire</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les capots navette et ascenseur sont correctement montés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les tickers sont bien en place</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">La vidéo de présentation est correctement installée et diffusée sur la TV</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tous les casiers ont bien été appelés et les tests de pesée ont été effectués</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">L'aspirateur a été passé, le chantier est propre et rien ne traîne à proximité de la machine</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 2 : LEDs & ÉCRANS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-leds">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">💡 LEDs & Écrans</span>
+        <span class="section-badge" id="badge-1">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">La LED principale est branchée sur la bonne prise et fonctionne correctement</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les LEDs de la borne fonctionnent toutes correctement</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les écrans de la borne et de la TV sont en bon état</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 3 : ARU -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-aru">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🚨 ARU — Arrêts d'Urgence</span>
+        <span class="section-badge" id="badge-2">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">État physique des 4 boutons-poussoirs ARU (pas de dommage visible)</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Test fonctionnel de la chaîne ARU — chacun des 4 ARU testés individuellement + réarmement à l'armoire après chaque test</div>
+            <div class="item-note">Tester ARU 1, ARU 2, ARU 3, ARU 4 séparément</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 4 : SNAPPERS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-snappers">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">⚙️ Snappers (x4)</span>
+        <span class="section-badge" id="badge-3">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tous les Snappers sont correctement réglés pour l'ensemble des casiers</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Aucun frottement ni bruit anormal constaté sur les 4 Snappers</div>
+            <div class="item-remark"><input type="text" placeholder="Décrire tout frottement ou bruit constaté..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Serrage des 3 vis de chaque bâti Snapper (4 × 3 vis)</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 5 : STABBERS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-stabbers">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">⚙️ Stabbers (x4)</span>
+        <span class="section-badge" id="badge-4">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Vérification que le Stabber ne frotte pas dans le guide fixe (mouvement à la main, sas levé par opérateur distant)</div>
+            <div class="item-note">Décrire si frottement et à quel endroit</div>
+            <div class="item-remark"><input type="text" placeholder="Localisation du frottement si constaté..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Serrage des vis des bâtis de Stabbers</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 6 : SAS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-sas">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🚪 SAS</span>
+        <span class="section-badge" id="badge-5">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Chaînes Porte-Câbles SAS — fixations correctes</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">CPC SAS bien plaquée — pas de frottement sur la nappe reliant les cartes lors du levage du SAS bas</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Nettoyage du barreau de homing des SAS effectué</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ Fait</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ Non fait</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">2 capteurs de sécurité SAS fermé (Mechan Controls) — fixation correcte</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">2 capteurs de sécurité SAS — câblage dans les wagos vérifié (traction sur les fils)</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">4 Loquets électroniques — crochet bien centré et correctement serré</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">4 Loquets électroniques — test fonctionnel (appui sur la tige → claquement confirmé)</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">État global SAS — fixation des cartes électroniques correcte</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Mouvements SAS — absence de jeu, grincement ou frottement à l'ouverture et à la fermeture</div>
+            <div class="item-remark"><input type="text" placeholder="Décrire tout bruit suspect ou modification effectuée..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">État des joints SAS — correctement en place, pas de déformation visible</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 7 : ASC -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-asc">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🏗️ ASC — Ascenseur</span>
+        <span class="section-badge" id="badge-6">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Remarques générales ASC (câblage / cartes / modules IO / oxydation)</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques générales..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">2 capteurs FdC ASC — intégrité du support et serrage corrects</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Distance entre la vis de détection FdC (bas) et le capteur FdC ASC</div>
+            <div class="measure-field">
+              <label>Distance mesurée :</label>
+              <input type="number" placeholder="0" min="0" step="0.1">
+              <span>mm</span>
+            </div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Butée CAS dans l'ASC — correctement serrée</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tolls — fonctionnels, positionnement et jeu corrects (mouvement à la main sans anomalie)</div>
+            <div class="item-remark"><input type="text" placeholder="Anomalies constatées sur les Tolls..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Chaînes PC ASC — intégrité et fixations correctes, pas de frottement sur la nappe des cartes électroniques</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Toutes les vis du plateau ASC (sondes de poids) correctement serrées</div>
+            <div class="item-remark"><input type="text" placeholder="Vis desserrées constatées ?"></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Omégas ASC — roulements serrés, alignement correct, absence de jeu</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques Omégas..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Pieds ASC — pas d'affaissement de la plaque, roulements et plaques de fixation correctement serrés</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques pieds ASC..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">12 Patins ASC (6 par côté) — toutes les vis de fixation correctement serrées (support à distance requis pour déplacer l'ASC)</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques patins ASC..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Jeu Gauche-Droite d'un casier dans l'ASC (entre butée et toll) — inférieur à 1 mm</div>
+            <div class="item-note">Si jeu supérieur à 1 mm → appeler le support à distance</div>
+            <div class="measure-field">
+              <label>Jeu mesuré :</label>
+              <input type="number" placeholder="0" min="0" step="0.1">
+              <span>mm</span>
+            </div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ &lt; 1mm</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ &gt; 1mm</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Courroie ASC — tension correcte, pas de détente anormale</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 8 : NAV -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-nav">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🚀 NAV — Navette</span>
+        <span class="section-badge" id="badge-7">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Remarques générales NAV (câblage / fixations / Lexium / oxydation)</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques NAV..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Vis d'accouplement arbre moteur NAV correctement serrée — alignement arbre/pignon tracé au feutre si pas de marquage préexistant</div>
+            <div class="item-note">Clé BTR 4 pour vis sans tête / clé BTR 3 pour vis de serrage</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Capteurs FdC NAV — détection validée lors d'une prise d'origine, tous les serrages associés vérifiés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Patins NAV rails Igus — correctement serrés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Guide CAS sur NAV — pas de déformation, 9 roulements présents et serrés</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques guide CAS..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Capteurs Homing Courroie Préhension — position, intégrité et serrage corrects</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Distance entre les doigts et les capteurs homing préhension — inférieure à 5 mm</div>
+            <div class="item-note">Si distance supérieure à 5 mm → appeler le support à distance</div>
+            <div class="measure-field">
+              <label>Distance moyenne mesurée :</label>
+              <input type="number" placeholder="0" min="0" step="0.1">
+              <span>mm</span>
+            </div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ &lt; 5mm</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ &gt; 5mm</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Courroies Préhension PAP1/2 — tension correcte, dents des doigts droites et bien alignées</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Capteur présence casier NAV — serrage vérifié, écart capteur / dos du casier inférieur à 10 mm</div>
+            <div class="item-note">Si distance supérieure à 10 mm → appeler le support à distance</div>
+            <div class="measure-field">
+              <label>Écart mesuré :</label>
+              <input type="number" placeholder="0" min="0" step="0.1">
+              <span>mm</span>
+            </div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ &lt; 10mm</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ &gt; 10mm</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Courroies NAV — tension correcte, attention particulière au niveau des passages ALK</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 9 : ALK -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-alk">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">❄️ ALK</span>
+        <span class="section-badge" id="badge-8">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Absence d'humidité, d'eau ou de glace anormale dans les ALK</div>
+            <div class="item-note">Si présence importante d'eau ou de glace → appeler le support à distance</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques humidité / glace..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">4 joints ALK correctement graissés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">ALK — ouverture et fermeture fonctionnelles</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">ALK — capteurs et vis de détection associées correctement serrés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Vérifier le bon fonctionnement des cordons chauffants</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Portes ALK — état général correct, fermeture sans jeu ni frottement</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 10 : ARMOIRE ÉLECTRIQUE -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-elec">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">⚡ Armoire Électrique</span>
+        <span class="section-badge" id="badge-9">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Armoire électrique — état général correct, pas de fils volants, bornes bien serrées</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques armoire..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Plans électriques présents dans l'armoire</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 11 : SRT — STRUCTURE -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-str">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🏛️ SRT — Structure</span>
+        <span class="section-badge" id="badge-10">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Remarques générales SRT (passage de câbles / caméras / oxydation)</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques SRT..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Toutes les vis des Omégas sont correctement serrées</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tous les rails sont correctement bloqués en translation grâce aux platines de fixation</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Les rails Igus sont correctement alignés</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tous les blocs alu de support des pistes roue navette sont présents</div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Aucune marche à la jonction des pistes roue ni au niveau des ALK (continuité parfaite)</div>
+            <div class="item-remark"><input type="text" placeholder="Décrire toute irrégularité constatée..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Jeu entre les onglets et les poulies navette inférieur à 5 mm</div>
+            <div class="measure-field">
+              <label>Jeu mesuré :</label>
+              <input type="number" placeholder="0" min="0" step="0.1">
+              <span>mm</span>
+            </div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ &lt; 5mm</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ &gt; 5mm</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Tous les casiers redescendent correctement sans blocage ni accrochage</div>
+            <div class="item-remark"><input type="text" placeholder="Casiers problématiques si constaté..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 12 : ASPECT EXTÉRIEUR -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="section sec-ext">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span class="section-arrow">▼</span>
+        <span class="section-title">🖼️ Aspect Extérieur — Dropper</span>
+        <span class="section-badge" id="badge-11">0/0</span>
+      </div>
+      <div class="section-body">
+
+        <div class="check-item">
+          <input type="checkbox" onchange="updateItem(this)">
+          <div class="item-content">
+            <div class="item-label">Aspect extérieur général du Dropper — propre, pas de rayures profondes ni de dommages visibles sur les pièces peintes</div>
+            <div class="item-remark"><input type="text" placeholder="Remarques aspect extérieur..."></div>
+            <div class="item-status">
+              <button class="status-btn ok" onclick="setStatus(this,'ok')">✓ OK</button>
+              <button class="status-btn nok" onclick="setStatus(this,'nok')">✗ NOK</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- OBSERVATIONS GÉNÉRALES -->
+  <div style="padding: 0 32px 24px;">
+    <div style="border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 16px;">
+      <div style="font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">
+        📝 Observations générales et remarques spécifiques
+      </div>
+      <textarea rows="5" style="width:100%; border: 1px solid #e2e8f0; border-radius: 5px; padding: 10px; font-size: 13px; color: #334155; resize: vertical; font-family: inherit;" placeholder="Décrire ici toute anomalie non répertoriée, modification effectuée, ou remarque importante concernant l'installation..."></textarea>
+    </div>
+  </div>
+
+  <!-- ANNEXE PHOTOS -->
+  <div class="annexe-section hidden" id="annexe-section">
+    <div class="annexe-title">📎 Annexe — Photos</div>
+    <div id="annexe-grid"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn btn-reset" onclick="resetAll()">🔄 Réinitialiser</button>
+    <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer / Exporter PDF</button>
+  </div>
+
+  <div class="footer">
+    Checklist Fin d'Installation — Document interne — À conserver avec le dossier machine
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('date-interv').valueAsDate = new Date();
+
+  function toggleSection(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.section-arrow');
+    body.classList.toggle('collapsed');
+    arrow.classList.toggle('collapsed');
+  }
+
+  function setStatus(btn, type) {
+    const group = btn.parentElement;
+    group.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const item = btn.closest('.check-item');
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = true;
+    item.classList.add('checked');
+    updateProgress();
+    updateBadges();
+  }
+
+  function updateItem(checkbox) {
+    const item = checkbox.closest('.check-item');
+    item.classList.toggle('checked', checkbox.checked);
+    updateProgress();
+    updateBadges();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked');
+    const total = all.length;
+    const done = checked.length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = done + ' / ' + total + ' points validés (' + pct + '%)';
+  }
+
+  function updateBadges() {
+    const sections = document.querySelectorAll('.section-body');
+    sections.forEach((body, i) => {
+      const all = body.querySelectorAll('input[type="checkbox"]');
+      const checked = body.querySelectorAll('input[type="checkbox"]:checked');
+      const badge = document.getElementById('badge-' + i);
+      if (badge) badge.textContent = checked.length + '/' + all.length;
+    });
+  }
+
+  function resetAll() {
+    if (!confirm('Réinitialiser tous les champs ?')) return;
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      cb.closest('.check-item').classList.remove('checked');
+    });
+    document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
+    document.querySelectorAll('.photo-thumbs').forEach(d => d.innerHTML = '');
+    document.querySelectorAll('.photo-btn').forEach(b => b.classList.remove('has-photos'));
+    allPhotos = [];
+    rebuildAnnexe();
+    document.querySelectorAll('input[type="number"]').forEach(i => i.value = '');
+    document.getElementById('date-interv').valueAsDate = new Date();
+    updateProgress();
+    updateBadges();
+  }
+
+  updateProgress();
+  updateBadges();
+
+  // ── ANNEXE PHOTO SYSTEM ──
+  var allPhotos = []; // { src, label, btnRef }
+
+  function rebuildAnnexe() {
+    var grid = document.getElementById('annexe-grid');
+    var section = document.getElementById('annexe-section');
+    grid.innerHTML = '';
+    if (allPhotos.length === 0) { section.classList.add('hidden'); return; }
+    section.classList.remove('hidden');
+
+    // Group into pages of 4
+    for (var p = 0; p < allPhotos.length; p += 4) {
+      var page = document.createElement('div');
+      page.className = 'annexe-page';
+      var slice = allPhotos.slice(p, p + 4);
+      slice.forEach(function(photo, idx) {
+        var globalIdx = p + idx;
+        var card = document.createElement('div');
+        card.className = 'annexe-card';
+
+        var lbl = document.createElement('div');
+        lbl.className = 'annexe-card-label';
+        lbl.textContent = photo.label;
+
+        var img = document.createElement('img');
+        img.src = photo.src;
+
+        var delRow = document.createElement('div');
+        delRow.className = 'annexe-card-del';
+        var delBtn = document.createElement('button');
+        delBtn.textContent = '× Supprimer';
+        delBtn.addEventListener('click', function() {
+          allPhotos.splice(globalIdx, 1);
+          updatePhotoBadge(photo.btnRef);
+          rebuildAnnexe();
+        });
+        delRow.appendChild(delBtn);
+
+        card.appendChild(lbl);
+        card.appendChild(img);
+        card.appendChild(delRow);
+        page.appendChild(card);
+      });
+      grid.appendChild(page);
+    }
+  }
+
+  function updatePhotoBadge(photoBtn) {
+    var count = allPhotos.filter(function(p) { return p.btnRef === photoBtn; }).length;
+    var badge = photoBtn.querySelector('.photo-count-badge');
+    if (count > 0) {
+      photoBtn.classList.add('has-photos');
+      badge.textContent = count;
+    } else {
+      photoBtn.classList.remove('has-photos');
+      badge.textContent = '';
+    }
+  }
+
+  // Inject photo button into every .item-status
+  document.querySelectorAll('.item-status').forEach(function(statusDiv) {
+    var photoInput = document.createElement('input');
+    photoInput.type = 'file';
+    photoInput.accept = 'image/*';
+    photoInput.multiple = true;
+    photoInput.style.display = 'none';
+
+    var photoBtn = document.createElement('button');
+    photoBtn.className = 'photo-btn';
+    photoBtn.title = 'Ajouter une photo';
+    photoBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="photo-count-badge"></span>';
+
+    // Derive label from the item's text
+    var itemContent = statusDiv.closest('.check-item').querySelector('.item-content');
+    var labelEl = itemContent.querySelector('.item-label');
+    var itemLabel = labelEl ? labelEl.textContent.trim() : 'Point de contrôle';
+
+    photoBtn.addEventListener('click', function() { photoInput.click(); });
+
+    photoInput.addEventListener('change', function() {
+      Array.from(photoInput.files).forEach(function(file) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          allPhotos.push({ src: e.target.result, label: itemLabel, btnRef: photoBtn });
+          updatePhotoBadge(photoBtn);
+          rebuildAnnexe();
+        };
+        reader.readAsDataURL(file);
+      });
+      photoInput.value = '';
+    });
+
+    statusDiv.appendChild(photoInput);
+    statusDiv.appendChild(photoBtn);
+  });
+</script>
+</body>
+</html>
